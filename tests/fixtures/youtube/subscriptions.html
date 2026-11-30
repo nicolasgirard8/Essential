@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Abonnements - YouTube</title><script src="/_record.js"></script></head>
+<body>
+  <ytd-masthead><input id="search" placeholder="Rechercher"><a id="logo" href="/">YouTube</a></ytd-masthead>
+  <ytd-browse page-subtype="subscriptions">
+    <div id="primary">
+      <ytd-rich-grid-renderer id="subs-grid">
+        <ytd-rich-item-renderer id="sub-video"><a href="/watch?v=sub1">Vidéo d'une chaîne suivie</a></ytd-rich-item-renderer>
+        <ytd-rich-item-renderer id="sub-short"><a href="/shorts/short1">Short d'une chaîne suivie</a></ytd-rich-item-renderer>
+        <ytd-rich-section-renderer id="shorts-section"><ytd-rich-shelf-renderer is-shorts>Shorts</ytd-rich-shelf-renderer></ytd-rich-section-renderer>
+      </ytd-rich-grid-renderer>
+    </div>
+  </ytd-browse>
+  <script>__record('subs', '#subs-grid'); __record('shortsSection', '#shorts-section'); __record('subShort', '#sub-short');</script>
+  <script>
+    // Imite la navigation interne de YouTube : pas de rechargement, puis « yt-navigate-finish ».
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href]');
+      if (!a) return;
+      e.preventDefault();
+      history.pushState({}, '', a.getAttribute('href'));
+      document.dispatchEvent(new Event('yt-navigate-finish'));
+    });
+  </script>
+</body></html>

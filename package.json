@@ -1,0 +1,25 @@
+{
+  "name": "juste-l-essentiel",
+  "description": "Masque les parties addictives des grands sites.",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox --mv3",
+    "zip": "wxt zip && wxt zip -b firefox --mv3",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "test": "wxt build && playwright test --trace off",
+    "postinstall": "wxt prepare",
+    "test:live": "wxt build && playwright test -c playwright.live.config.ts --trace off",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/chrome": "^0.3.9",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "wxt": "^0.21.5"
+  }
+}
